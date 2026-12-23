@@ -1,5 +1,95 @@
 # Changelog
 
+## [1.3.0] - 2026-12-23
+
+### Added
+- **Server status.** Each server shows whether its RDP port answers: Up, RDP off
+  (the computer answered, the port is shut), No answer, or Not found (no such name).
+  Sort by it, or show only servers that are up or not up. The status bar has a total.
+  - The app opens and closes a connection to the RDP port of your saved servers only,
+    up to four at a time, every 5 minutes. It pauses while the window is minimised.
+  - Change this in Settings: every 1, 5 or 15 minutes, or only when you press Refresh.
+- **Find (Ctrl+K).** Search every site by name, address, tag, site, description or
+  username. Enter connects; Ctrl+Enter shows the server in the tree.
+- **Favourites and Recent** at the top of the tree. Star a server in the list or from
+  the right-click menu.
+- **Keyboard shortcuts:** Enter, Insert, F2, Delete, F5. F1 or ? lists them.
+- **Options per server.** The Advanced tab in Properties now works: screen, sharing,
+  audio and admin session. Servers without their own options follow Settings.
+- **All monitors** option, and window size and audio defaults in Settings.
+
+### Fixed
+- The right-click menu closed before any click registered, so none of its items worked.
+- Expand All, Collapse All and Refresh did nothing.
+- Errors and warnings faded after 3 seconds. They now stay for 8.
+- "Default RDP Port" in Settings was ignored when adding a server.
+- Pressing Enter on Cancel in the site window saved the site.
+
+### Changed
+- Delete windows start on Cancel, so a stray Enter deletes nothing.
+- Exports include favourites and per-server options. Older exports still import.
+
+---
+
+## [1.2.2] - 2026-12-23
+
+Platform update. No change to your saved servers, settings or passwords.
+
+### Security
+- Electron 28, unsupported since June 2024, replaced with Electron 45.
+- The window now runs in Chromium's sandbox.
+- The page may load only the app's own files. Inline scripts, `eval`, network
+  requests, navigation to other pages and permission requests are blocked.
+- The font is bundled. The app no longer contacts Google at launch.
+- Libraries that are part of the app have no known vulnerabilities (`npm audit`).
+  Remaining reports are in build tools, which are not installed with the app.
+
+### Changed
+- `BUILD.bat` makes only the installer. For the portable zip, run
+  `npm run package:portable`.
+- Building needs Node.js 22.15 or later.
+- Passwords use Electron's current encryption calls. The old ones are removed in
+  Electron 46.
+- `npm run dev:app` opens the app against the dev server. `npm start` now works.
+
+---
+
+## [1.2.1] - 2026-12-23
+
+Fixes from the v1.2.0 integrity audit. Everyone on 1.2.0 or earlier should update.
+
+### Security
+- An imported file could run commands on your PC through a crafted hostname.
+  Connecting no longer uses a command shell, and hostnames are checked when you
+  type, import and connect.
+- Passwords no longer appear on a command line. `cmdkey` is gone: the password is
+  encrypted by Windows for your account and placed in a temporary `.rdp` file.
+- Connecting no longer touches Windows Credential Manager, so it cannot delete
+  credentials you saved yourself or leave any behind.
+- An imported file cannot redirect a stored password to a different address.
+
+### Fixed
+- Added, edited and deleted servers and edited or deleted sites were not saved
+  until a later change. Every change is now saved as it is made.
+- Changing a server's site in Properties now moves it. Before, the whole edit was lost.
+- Import asks before replacing your configuration, saves a backup first, and
+  rejects files that are not valid instead of blanking the window.
+- A damaged configuration or credential file is kept under a new name instead of
+  being overwritten.
+- Deleting a site now removes its stored passwords even with the delete
+  confirmation turned off.
+- Changing a username now takes effect without re-entering the password.
+- Passwords containing quotes, percent signs or accented characters now work.
+- XML import kept `&lt;` style text wrongly in names and descriptions.
+- `BUILD.bat` reported good builds as failed and could count an old installer as
+  a new one.
+
+### Changed
+- `package-lock.json` is now included, so every build uses the same dependencies.
+- `LICENSE.txt` now holds the full GPL-2.0 text. The licence is version 2 only.
+
+---
+
 ## [1.2.0] - 2026-04-25
 
 ### Changed
@@ -16,8 +106,6 @@
 ### Fixed
 - Theme preference now persists correctly across restarts via a dedicated
   auto-save effect that fires on every settings change
-- XML import: server and site names were silently lost due to a tag mismatch
-  (`<n>` written, `<name>` expected) — both sides now use `<name>`
 - BUILD.bat: output detection uses `dir /s /b` (handles filenames with spaces)
 - NSIS VIProductVersion and copyright year updated
 
