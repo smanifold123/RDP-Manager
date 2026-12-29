@@ -1,5 +1,58 @@
 # Changelog
 
+## [1.4.2] - 2026-12-29
+
+### Fixed
+- A computer that was on, but with Remote Desktop turned off or blocked, showed a red
+  "No answer" as if it were offline. If the RDP port does not answer, the app now also
+  pings the computer. It shows amber "Online, no RDP" or red "Offline".
+  - "Offline" means no reply to either. Some computers are set to ignore pings.
+  - "RDP off" is now part of "Online, no RDP".
+
+---
+
+## [1.4.1] - 2026-12-29
+
+### Fixed
+- The detail pane showed "No answer: No answer: it may be off…". It now says it once.
+- Hovering over a status dot shows the status name as well as the explanation.
+
+---
+
+## [1.4.0] - 2026-12-29
+
+### Added
+- **Shared credentials** (View menu). Save a sign-in once and use it for many servers.
+  Change its password in one place and every server uses the new one. Pick it in a
+  server's Properties, or for many servers at once.
+- **Password reminders.** Stored passwords older than 90 days are flagged in the status
+  bar and listed under Shared Credentials. Change the number of days in Settings.
+- **CSV import** (File menu). Match the columns, see what each row will do, then import.
+  Servers you already have are skipped. Password columns are never imported.
+- **Select several servers** with Ctrl+click, Shift+click or Ctrl+A, then move, retag,
+  delete or star them, or change their port, sign-in or RDP options, in one step.
+- **Connection log** (View menu). Records when Remote Desktop was opened, closed or
+  failed to open, by whom and with which username. Filter it, or export it as CSV. Kept
+  for 12 months unless you change it. No passwords are recorded.
+- **Encrypt the configuration file** (Settings, off by default). Hides server names,
+  addresses and usernames from anyone who copies the file.
+
+### Changed
+- Properties now has a "Sign in with" choice: Windows, a username for this server, or a
+  shared credential. Existing servers keep what they had.
+- Starting the app a second time brings the open window forward. Two copies could
+  overwrite each other's changes.
+- Messages appear at the bottom left, so they no longer cover buttons.
+
+### Security
+- The app still contacted Google at start to download a spelling dictionary, although
+  the 1.2.2 notes said it no longer did. It is now turned off, and a network trace of
+  the start shows no requests.
+- An import removes a shared password if the file would send it to a server that did not
+  already use it. An import cannot turn encryption off or shorten the log.
+
+---
+
 ## [1.3.0] - 2026-12-23
 
 ### Added
